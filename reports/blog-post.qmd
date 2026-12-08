@@ -42,7 +42,6 @@ library(tidyverse)
 library(here)
 library(ggpubr)
 library(MASS)
-library(lubridate)
 
 set.seed(222)
 set_theme(theme_bw())
@@ -237,7 +236,7 @@ fish_mpa_df |>
 ```
 **Figure 2:** Plot showing mean species richness per year across reference and MPA sites. SE from the mean is shown by the ribbon area around each line. The 2014-2016 MHW is represented by the orange rectangle. The number of transects measured per year is not represented in this figure, and likely contributes to the decline in mean species richness observed after 2017.
 
-Figure 2 displays trends in species richness over survey years, with the 2014-2016 MHW depicted in orange. From initial exploration of the data, we found that there are on average slightly fewer transects observed during and after the MHW compared to before (~20 transects vs. ~24 transects), but this difference is unlikely large enough to be the sole cause of the apparent decline in mean species richness per year.
+Figure 2 displays trends in species richness over survey years, without accounting for sampling effort (number of transects). The 2014-2016 MHW time period is depicted in orange. From initial exploration of the data, we found that there are on average slightly fewer transects observed during and after the MHW compared to before (~20 transects vs. ~24 transects). As this may contribute to the apparent decline in this figure, we will adjust for the number of transects observed in the model design below.
 
 We can also visually explore species richness per site status and MHW Category: 
 
@@ -314,29 +313,39 @@ The resulting dispersion statistic was 0.93. Since this value is not larger than
 ## Interpret the coefficients
 
 ```{r}
+#| warning: FALSE
+#| code-fold: TRUE
+#| output: FALSE
 # Poisson model summary
 summary(sr_p_mpa_glm)
 ```
 
-For reference (unprotected) sites before the 2014-2016 MHW, we expect a log species richness of -0.205. During the MHW, log species richness at reference sites increased by 0.104 (p-value = 0.032) compared to before the MHW. After the MHW, log species richness at reference sites increased by 0.062 (p-value = 0.205) compared to before the MHW.
+For reference (unprotected) sites before the 2014-2016 MHW, we expect a log species richness of 1.92 for a site-month with a single transect. During the MHW, log species richness at reference sites decreased by 0.039 (p-value = 0.281) compared to before the MHW. After the MHW, log species richness at reference sites significantly decreased by 0.101 (p-value = 0.006) compared to before the MHW.
 
-For MPA sites before the MHW, they had an expected log species richness 0.086 (p-value = 0.056) above reference sites. The two interaction terms define how MPA sites changed differently in log species richness from reference sites between MHW phases: -0.108 for the change from before to during the MHW (p-value = 0.112), and -0.212 for the change from before to after the MHW (p-value = 0.002). 
-
-```{r}
-# Exponentiate to transform back to count-scale
-exp(coef(sr_p_mpa_glm))
-```
-
-Since these log values are difficult to interpret, we can exponentiate them to get back to count values (per transect). In reference sites before the 2014-2016 MHW, the expected species richness was 0.815 species per transect, and in MPA sites before the MHW, the expected species richness was 1.09 times that value (9% higher)(p-value = 0.056).
-
-During the MHW, the species richness of reference sites was multiplied by 1.11 (11% increase compared to before the MHW) (p-value = 0.032), and after the MHW, the species richness of reference sites was only multiplied by 1.06 (6% increase compared to before the MHW) (p-value = 0.205).
-
-Concerning interaction effects between MPA status and MHW phase, MPA and reference sites did not change in species richness significantly differently from before to during the MHW (0.898 times the reference before the MHW value, p-value = 0.112, 1.11 x 0.898 = 0.996 times the MPA before the MHW value). However, MPA and reference sites did change significantly differently in species richness from before to after the MHW - 0.809 times the reference change (p-value = 0.002), resulting in a ~14% decline (1.064 x 0.809 = 0.860) in MPA species richness from before to after the MHW.
+For MPA sites before the MHW, they had an expected log species richness 0.023 (p-value = 0.476) above reference sites. The two interaction terms define how MPA sites changed differently in log species richness from reference sites between MHW phases: -0.0318 for the change from before to during the MHW (p-value = 0.525), and -0.076 for the change from before to after the MHW (p-value = 0.136). The number of transects measured in each site and MHW category did have a significant effect on model results, with a log change of 0.339 (p-value < 2e-16). This effort coefficient means that doubling the number of transects in a site-month leads to a ~27% increase in species richness (2^0.339 = 1.27). This confirms a likely pattern in transect studies where the number of new species recorded decreases with each additional transect.
 
 #### Convert log counts to counts
 
 ```{r}
-# Create prediction grid with all possible predictor combos, all to predict a species richness count in 1 transect
+#| warning: FALSE
+#| code-fold: TRUE
+#| output: FALSE
+
+# Exponentiate to transform back to count-scale
+exp(coef(sr_p_mpa_glm))
+```
+
+Log values can be difficult to interpret, so we can exponentiate them to get back to counts. A reference site "Before" the 2014-2016 MHW with one transect has an expected species richness of 6.78 species. Since the site-month measurements calculated from this PISCO dataset typically use more than one transect, we can visualize a more accurate "baseline" using the median number of transects in the model predictions later on (Figure 5). Before the MHW, MPA sites had an expected species richness 1.02 times that of reference sites, ~2% higher (p-value = 0.476).
+
+During the MHW, the species richness of reference sites was multiplied by 0.96 - a 4% decrease compared to before the MHW (p-value = 0.281) - and after the MHW, the species richness of reference sites was multiplied by 0.90 - a significant 10% decrease compared to before the MHW (p-value = 0.006).
+
+The interaction terms in this model describe whether MPA sites changed differently compared to reference sites between MHW phases. From "Before" to "During" the MHW, the change at MPA sites was 0.97 times the change at reference sites (p-value = 0.525). From "Before" to "After" the MHW, the change at MPA sites was 0.93 times the change at reference sites (p-value = 0.136). Neither of these differences was statistically significant. Combining the main effects with the interaction effects, MPA species richness decreased ~7% from "Before" to "During" the MHW (exp(beta_1+beta_4) = 0.93), and decreased ~16% from "Before" to "After" the MHW (exp(beta_2+beta_5) = 0.84).
+
+MPA and reference sites also did not change significantly differently in species richness from before to after the MHW - 0.93 times the reference change (p-value = 0.136), resulting in a ~5% decline (1.02 x 0.93 = 0.95) in MPA species richness from before to after the MHW.
+
+```{r}
+# Create prediction grid with all possible predictor combos
+# to predict a species richness count for a median number of transects
 sr_mpa_pred_grid <- expand_grid(
   MHW_Category = factor(c("Before", "During", "After"), levels = c("Before", "During", "After")),
   site_status = factor(c("reference","mpa"), levels = c("reference","mpa")),
@@ -384,7 +393,18 @@ fish_mpa_df |>
 ```
 **Figure 5:** Expected model predictions of species richness (per site-month with typical number of transects observed) for MPA and reference kelp forests before, during, and after the 2014-2016 MHW presented as larger, outlined points over the raw data for each predictor category.
 
-**Table 1:** Log-Scale coefficients and count-scale values from the model.
+**Table 1:** Poisson model prediction results (lambdas) for species richness in each MHW phase and site status category. Predictions assume the median sampling effort (number of transects) per site-month (24).
+
+| MHW Category | Site Status | Lambda (Predicted Species Richness) |
+| ------------ | ----------- | ----------------------------------- |
+| Before | reference | 19.93 |
+| Before | mpa | 20.40 |
+| During | reference | 19.17 |
+| During | mpa | 19.01 |
+| After | reference | 18.01 |
+| After | mpa | 17.08 |
+
+**Table 2:** Log-Scale coefficients and count-scale values from the model.
 
 | Term | Log Estimate (beta) | SE | exp(beta) | p-value |
 | ---- | ---- | ---- | ---- | ---- |
@@ -396,9 +416,19 @@ fish_mpa_df |>
 | MHW_CategoryAfter:site_statusmpa (beta_5) | -0.07629 | 0.05110 | 0.9265449 | 0.13547 |
 | log(n_transects) (beta_6) | 0.33914 | 0.03024 | 1.4037428 | < 2e-16 |
 
-Given these results, two statistical conclusions can be made. First, we cannot reject the null hypothesis for resistance to the 2014-2016 MHW for MPA and reference Southern California kelp forests (comparing before to during the MHW, p-value = 0.112). While reference kelp forests did experience a slight 11% increase in species richness and MPA kelp forests largely remained at ~0.89 (0.815 x 1.09) species per transect before and during the MHW, this difference was not statistically significant at an alpha threshold of 0.05.
+## Discussion
 
-The second conclusion is that we can statistically reject the null hypothesis that there is no difference between the change in species richness before and after the 2014-2016 MHW, but in the opposite direction from what was anticipated. While the initial hypothesis proposed that MPA kelp forests should have less change in species richness than reference kelp forests when comparing before to after the MHW, the opposite was found to be true - there was a significant ~14% decline in species richness in MPA kelp forests from before to after the MHW that was not observed in the reference kelp forests.
+From this analysis, we cannot reject the null hypothesis that site status had no effect on Southern California kelp forest resistance to the 2014-2016 MHW, as measured by species richness per site-month. Notably, both estimated interaction effects are actually in the opposite direction from H~A~. MPA sites displayed slightly larger declines in species richness compared to reference sites, both "During" (7% vs 4%) and "After" (16% vs. 10%) the MHW. While these results were not statistically significant, they do suggest an interesting trend potentially worthy of further exploration. In any case, the data used in this analysis provides no indication that MPA protection status preserved species richness during the MHW. One hypothesis for this result concerns the original policy design of MPAs. They were established to limit fishing pressure on these ecosystems - to preserve biomass and abundance metrics - not ensure high species diversity. Therefore, MPAs might not be the right protection plan to combat ocean warming events related to climate change, since those occur regardless of fishing habits.
+
+It is apparent in these results that both site types did decline in estimated species richness,while holding sampling effort (number of transects observed) constant. This effort itself has a strong, positive relationship with species richness (p-value < 2e-16). Reference sites experienced a 4% drop in species richness from "Before" to "During" this MHW, and a significant 10% drop in species richness from "Before" to "After" this MHW (p-value = 0.006). MPA sites experienced an estimated 7% drop in species richness from "Before" to "During" this MHW, and an estimated 16% decrease in species richness from "Before" to "After" this MHW. This model's interaction terms show they were not significantly different from reference site changes in species richness.
+
+The results found here support the findings of other recent publications investigating whether MPA status helps protect kelp forests from the negative effects of climate change. Smith et al. (2023), who also used species richness as a metric for monitoring MHW resilience, came to a similar conclusion that MPA protected status did not help encourage kelp forest fish,m invertebrate, and algae community resilience or recovery to MHW. In fact, of the four community types monitored in that study, only one - rocky intertidal - showed that MPA status significantly helped species richness resilience. However, species richness is only one possible metric by which to assess the resilience or recovery of an ecosystem to an event like a MHW. Other groups have used kelp canopy cover measured by satellite to assess kelp forest health throughout potentially traumatic ecosystem events, and have found that MPAs do significantly improve kelp resilience and recovery to MHWs (Ober 2025; Ortiz-Villa, et al. 2025). This suggests that the definitions of "resilience" and "recovery" may need to include multiple metrics, such as species richness and kelp canopy cover, in order to more fully depict the effect MPAs and MHWs have on kelp forest marine ecosystems.
+
+The analysis in this blog post is limited in scope to only model the effect of site status and MHW category on species richness, which is used as a surrogate variable for resilience. However, ideally more response variables would be incorporated into the resilience statistic, such as total biomass and kelp canopy cover. Additionally, this model treats each site-month as an independent data point, which is not the case in reality as each site is surveyed at least annually, and surveys are conducted within the same sites. Thus, there is likely some spatial autocorrelation unaccounted for in this model, causing standard errors to be underestimated and p-values to be biased smaller. In the context of these results, this might lessen the significance of the species richness decline seen in reference sites in the "After" MHW Category. A possible fix to address this autocorrelation-induced bias would be a mixed effects model with a site random effect, which can be trialed in future analyses. A final limitation is that this study was restricted to Southern California kelp forest areas. The MPA region likely does impact species richness and other variables informing kelp forest health, as some regions may have different amounts of urban and rural areas, which each come with specific pollution risks that impact marine ecosystem health. 
+
+Going forward, future analyses should aim to model a broader definition of "resilience" and "recovery" defined by species richenss alongside some of the other metrics listed above. Assessing data from other regions will be key as well - particularly in the large state of California, where state-level environmental policy decisions like MPAs may need to enact different reponses to climate change in northern, central, and southern regions.
+
+MPAs were created to better control the California fishing industry's effect on marine ecosystems, not to combat climate change (California Department of Fish and Wildlife, 2022). More research needs to address whether protection from overfishing alone is sufficient to allow kelp forests and other marine ecosystems to survive harsher climate conditions in a changing future. If additional remediation or protection policies are necessary, we need to define those steps as soon as possible in order to preserve these marine habitats of vital economic, biological, and cultural significance.
 
 ## Data
 
@@ -421,9 +451,3 @@ Ober, H. (2025, August 26). Marine protected areas keep California's kelp resili
 Ortiz-Villa, E. M., Rassweiler, A., Caselle, J. E., Cavanaugh, K. C., Arafeh-Dalmau, N., Bell, T. W., & Cavanaugh, K. C. (2025). Marine protected areas enhance climate resilience to severe marine heatwaves for kelp forests. Journal of Applied Ecology, 62, 2439–2453. [https://doi.org/10.1111/1365-2664.70112](https://doi.org/10.1111/1365-2664.70112)
 
 Smith, J. G., et al. (2023). A marine protected area network does not confer community structure resilience to a marine heatwave across coastal ecosystems. Global Change Biology, 29, 5634–5651. [https://doi.org/10.1111/gcb.16862](https://doi.org/10.1111/gcb.16862)
-
-## Questions for Feedback
-
-I'm generally uncertain as to how to turn this into a blog post - something that tells more of a story. It feels like the rubric leads this to be very number and p-value-heavy in order to meet requirements, especially with including the log-scale coefficients results. And since my initial hypothesis doesn't really match what I found - a rejected null hypothesis and significant result, but in the opposite direction from what was expected - I don't know how to write a conclusion that fits in with the "story."
-
-Any feedback you have on the model execution code would be great too, since I haven't had to implement a negative binomial model before. Also, I'm sure there's some sort of temporal and/or spatial autocorrelation in this data after watching the videos for this week, but I have no idea how to add that in here...it just seems like more numbers to complicate the post if I account for those too?
