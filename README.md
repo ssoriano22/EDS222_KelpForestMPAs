@@ -21,9 +21,14 @@ The below directory tree maps out the layout of this repository:
 
 ## Data
 
-The data is available for download at the link below: 
+The PISCO data used for this project is available for download at the link below:
 
 Mark H. Carr, Jennifer E. Caselle, Daniel P. Malone, Avrey Parsons-Field, & Katelin D. Seeto. (2026). PISCO Kelp Forest Community Surveys. PISCO MN. [doi:10.6085/AA/PISCO_kelpforest.1.11](https://doi.org/10.6085/AA/PISCO_kelpforest.1.11).
+
+The following three data files located in the link above are required to run this analysis, and are all stored in the same data folder:
+- Fish survey data: PISCO_kelpforest_fish.1.11.csv
+- Site Annotation Table: PISCO_kelpforest_site_table.1.11.csv
+- Taxon Annotation Table: PISCO_kelpforest_taxon_table.1.11.csv
 
 ## Authors
 
