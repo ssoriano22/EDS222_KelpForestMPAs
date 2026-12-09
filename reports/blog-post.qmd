@@ -310,6 +310,8 @@ pois_disp_stat = sum(residuals(sr_p_mpa_glm, type = "pearson")^2) / df.residual(
 
 The resulting dispersion statistic was 0.93. Since this value is not larger than 1, the data is not considered to be overdispersed, and the above Poisson distribution model is appropriate to model this relationship.
 
+::: {.callout-note collapse="true"}
+
 ## Interpret the coefficients
 
 ```{r}
@@ -323,6 +325,20 @@ summary(sr_p_mpa_glm)
 For reference (unprotected) sites before the 2014-2016 MHW, we expect a log species richness of 1.92 for a site-month with a single transect. During the MHW, log species richness at reference sites decreased by 0.039 (p-value = 0.281) compared to before the MHW. After the MHW, log species richness at reference sites significantly decreased by 0.101 (p-value = 0.006) compared to before the MHW.
 
 For MPA sites before the MHW, they had an expected log species richness 0.023 (p-value = 0.476) above reference sites. The two interaction terms define how MPA sites changed differently in log species richness from reference sites between MHW phases: -0.0318 for the change from before to during the MHW (p-value = 0.525), and -0.076 for the change from before to after the MHW (p-value = 0.136). The number of transects measured in each site and MHW category did have a significant effect on model results, with a log change of 0.339 (p-value < 2e-16). This effort coefficient means that doubling the number of transects in a site-month leads to a ~27% increase in species richness (2^0.339 = 1.27). This confirms a likely pattern in transect studies where the number of new species recorded decreases with each additional transect.
+
+**Table 1:** Log-Scale coefficients and count-scale values from the model.
+
+| Term | Log Estimate (beta) | SE | exp(beta) | p-value |
+| ---- | ---- | ---- | ---- | ---- |
+| (Intercept) (beta_0) | 1.91455 | 0.10005 | 6.7839142 | < 2e-16 |
+| MHW_CategoryDuring (beta_1) | -0.03900 | 0.03619 | 0.9617485 | 0.28112 |
+| MHW_CategoryAfter (beta_2) | -0.10138 | 0.03703 | 0.9035868 | 0.00618 |
+| site_statusmpa (beta_3) | 0.02322 | 0.03255 | 1.0234959 | 0.47561 |
+| MHW_CategoryDuring:site_statusmpa (beta_4) | -0.03179 | 0.05002 | 0.9687071| 0.52505 |
+| MHW_CategoryAfter:site_statusmpa (beta_5) | -0.07629 | 0.05110 | 0.9265449 | 0.13547 |
+| log(n_transects) (beta_6) | 0.33914 | 0.03024 | 1.4037428 | < 2e-16 |
+
+:::
 
 #### Convert log counts to counts
 
@@ -393,7 +409,7 @@ fish_mpa_df |>
 ```
 **Figure 5:** Expected model predictions of species richness (per site-month with typical number of transects observed) for MPA and reference kelp forests before, during, and after the 2014-2016 MHW presented as larger, outlined points over the raw data for each predictor category.
 
-**Table 1:** Poisson model prediction results (lambdas) for species richness in each MHW phase and site status category. Predictions assume the median sampling effort (number of transects) per site-month (24).
+**Table 2:** Poisson model prediction results (lambdas) for species richness in each MHW phase and site status category. Predictions assume the median sampling effort (number of transects) per site-month (24).
 
 | MHW Category | Site Status | Lambda (Predicted Species Richness) |
 | ------------ | ----------- | ----------------------------------- |
@@ -403,18 +419,6 @@ fish_mpa_df |>
 | During | mpa | 19.01 |
 | After | reference | 18.01 |
 | After | mpa | 17.08 |
-
-**Table 2:** Log-Scale coefficients and count-scale values from the model.
-
-| Term | Log Estimate (beta) | SE | exp(beta) | p-value |
-| ---- | ---- | ---- | ---- | ---- |
-| (Intercept) (beta_0) | 1.91455 | 0.10005 | 6.7839142 | < 2e-16 |
-| MHW_CategoryDuring (beta_1) | -0.03900 | 0.03619 | 0.9617485 | 0.28112 |
-| MHW_CategoryAfter (beta_2) | -0.10138 | 0.03703 | 0.9035868 | 0.00618 |
-| site_statusmpa (beta_3) | 0.02322 | 0.03255 | 1.0234959 | 0.47561 |
-| MHW_CategoryDuring:site_statusmpa (beta_4) | -0.03179 | 0.05002 | 0.9687071| 0.52505 |
-| MHW_CategoryAfter:site_statusmpa (beta_5) | -0.07629 | 0.05110 | 0.9265449 | 0.13547 |
-| log(n_transects) (beta_6) | 0.33914 | 0.03024 | 1.4037428 | < 2e-16 |
 
 ## Discussion
 
