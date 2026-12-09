@@ -11,7 +11,7 @@ The below directory tree maps out the layout of this repository:
 ```
 .
 ├── .gitignore
-│   └── data           # All data in gitignore
+├── data               # All data contained in .gitignore file
 ├── docs               # Contains rendered html and GitHub Pages files for blog post
 ├── reports            # Contains blog post.qmd
 ├── scratch            # Scratch code
@@ -20,6 +20,8 @@ The below directory tree maps out the layout of this repository:
 ```
 
 ## Data
+
+The data is available for download at the link below: 
 
 Mark H. Carr, Jennifer E. Caselle, Daniel P. Malone, Avrey Parsons-Field, & Katelin D. Seeto. (2026). PISCO Kelp Forest Community Surveys. PISCO MN. [doi:10.6085/AA/PISCO_kelpforest.1.11](https://doi.org/10.6085/AA/PISCO_kelpforest.1.11).
 
