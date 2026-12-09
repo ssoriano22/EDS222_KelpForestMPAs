@@ -39,7 +39,9 @@ Sophia Soriano - [GitHub](https://github.com/ssoriano22), [LinkedIn](https://www
 
 California Department of Fish and Wildlife. (2022). California's Marine Protected Area Network: Decadal management review [Report]. [https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=209209&&inline](https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=209209&&inline)
 
-[EDS222](https://eds-222-stats-f26.github.io/) - [UCSB MEDS 2027](https://bren.ucsb.edu/masters-programs/master-environmental-data-science)
+Cowdell, A. (2021, November 22). A curious harbor seal eyes the camera in a South Laguna giant kelp forest [Photograph]. Northcoast Environmental Center. [https://www.yournec.org/community-coastal-column-the-state-of-kelp-forests-on-the-north-coast/](https://www.yournec.org/community-coastal-column-the-state-of-kelp-forests-on-the-north-coast/)
+
+Gabara, S. (2023, December 1). Diver searching for invertebrates to measure as part of the kelp forest monitoring protocol [Photograph]. National Park Service. [https://www.nps.gov/im/medn/kelp-forest-communities.htm](https://www.nps.gov/im/medn/kelp-forest-communities.htm)
 
 Jansen, C. (2023, February 1). Utilising kelp forests for carbon sequestration. Earth.Org. [https://earth.org/kelp-forests-carbon-sequestration/](https://earth.org/kelp-forests-carbon-sequestration/)
 
@@ -51,4 +53,6 @@ Ortiz-Villa, E. M., Rassweiler, A., Caselle, J. E., Cavanaugh, K. C., Arafeh-Dal
 
 Smith, J. G., et al. (2023). A marine protected area network does not confer community structure resilience to a marine heatwave across coastal ecosystems. Global Change Biology, 29, 5634–5651. [https://doi.org/10.1111/gcb.16862](https://doi.org/10.1111/gcb.16862)
 
-National Marine Protected Areas Center. (2020). Marine Protected Areas 2020: Building effective conservation networks. National Oceanic and Atmospheric Administration. [https://nmsmarineprotectedareas.blob.core.windows.net/marineprotectedareas-prod/media/docs/2020-mpa-building-effective-conservation-networks.pdf](https://nmsmarineprotectedareas.blob.core.windows.net/marineprotectedareas-prod/media/docs/2020-mpa-building-effective-conservation-networks.pdf)
+## Acknowledgements
+
+[EDS222](https://eds-222-stats-f26.github.io/) - [UCSB MEDS 2027](https://bren.ucsb.edu/masters-programs/master-environmental-data-science)
