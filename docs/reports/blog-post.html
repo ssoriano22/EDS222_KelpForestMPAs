@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Sophia Soriano">
-<meta name="dcterms.date" content="2026-11-28">
+<meta name="dcterms.date" content="2026-12-09">
 
 <title>Effect of MPAs on Kelp Forest Resilience to Marine Heat Waves</title>
 <style>
@@ -138,7 +138,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">November 28, 2026</p>
+      <p class="date">December 9, 2026</p>
     </div>
   </div>
   
@@ -150,9 +150,10 @@ window.Quarto = {
 </header>
 
 
-<p>Kelp forests play important roles in preserving global biodiversity, performing ocean carbon (CO2) absorption, providing biomass and nursery habitats related to the fishing industry, and protecting coastline communities from erosion effects. There is an assumption in some policy and scientific communities that MPAs - originally designed to conserve kelp forest ecosystems and rebuild fishery habitats after overfishing events - also protect these ecological communities from the effects of climate change, like marine heatwave (MHW)-caused damage. Many global communities rely on fishing economies, and if negative effects from MHWs and other climate change-related events are, in fact, being ameliorated by the existance of MPAs, that would be a fantastic side-effect. However, there appears to be disagreement in scientific and policy opinions on whether or not there is evidence that MPAs render any positive effect on California kelp forest communities (Ober, et al.&nbsp;2025; Ortiz-Villa, et al.&nbsp;2025; Smith, et al 2023). If MPAs are not actually having a positive effect on ecosystem resilience to MHWs, this needs to be identified and another type of ecosystem remediation is needed to protect essential kelp forest communities from the effects of climate change.</p>
-<p>For this analysis, species richness will be used as a surrogate measurement for ecosystem resilience. The directed acyclic diagram (DAG) in Figure 1 maps out the environmental relationships between various factors possibly affecting species richness in kelp forests. In this blog post, two predictors will be used to estimate species richness: 1) water temperature - converted into categories for before, during, and after the 2014-2016 MHW, and 2) MPA status - whether a kelp forest was in an MPA (at least partially protected from fishing activity) or reference area (unprotected). Pollution and pH are not in my dataset, which could introduce bias into my results as both have potentially major effects on species survivability in kelp forests. While some water temperature information was available in the PISCO dataset used in this analysis, MHW categories of before, during, and after were determined and used instead to avoid incorporating seasonal water temperature changes into the model’s predictions.</p>
-<p>Here, a model will be designed to answer the following question: Did kelp forests in Southern California long-term marine protected areas (MPAs) have better resistance to the 2014-2016 marine heatwave (MHW) than unprotected Southern California Kelp Forests? In this analysis, resistance defined as less change in the observed statistic (species richness) from before (2011-2013) to during (2014-2016) and after (2017-2019).</p>
+<p>Kelp forests play important roles in preserving global biodiversity, performing ocean carbon (CO2) absorption, providing biomass and nursery habitats related to the fishing industry, and protecting coastline communities from erosion effects (Jansen 2023; Kelp Forest Alliance 2024). There is an assumption in some policy and scientific communities that MPAs - originally designed to conserve kelp forest ecosystems and rebuild fishery habitats after overfishing events - also protect these ecological communities from the effects of climate change, like marine heatwave (MHW)-caused damage. Many global communities rely on fishing economies, and if negative effects from MHWs and other climate change-related events are, in fact, being ameliorated by the existence of MPAs, that would be a fantastic side-effect. However, there appears to be disagreement in scientific and policy opinions on whether or not there is evidence that MPAs render any positive effect on California kelp forest communities (Ober 2025; Ortiz-Villa, et al.&nbsp;2025; Smith, et al.&nbsp;2023). If MPAs are not actually having a positive effect on ecosystem resilience to MHWs, this needs to be identified and another type of ecosystem remediation is needed to protect essential kelp forest communities from the effects of climate change.</p>
+<p><img src="../images/kelpforest2.jpg" class="img-fluid" alt="Kelp Forest Picture"> <strong>Figure 1:</strong> Picture of a kelp forest in the Channel Islands area with a school of blacksmith fish. Photo taken by Gabara (2023).</p>
+<p>For this analysis, species richness will be used as a surrogate measurement for ecosystem resilience. The directed acyclic diagram (DAG) in Figure 2 maps out the environmental relationships between various factors possibly affecting species richness in kelp forests. In this blog post, two predictors will be used to estimate species richness: 1) water temperature - converted into categories for before, during, and after the 2014-2016 MHW, and 2) MPA status - whether a kelp forest was in an MPA (at least partially protected from fishing activity) or reference area (unprotected). Pollution and pH are not in my dataset, which could introduce bias into my results as both have potentially major effects on species survivability in kelp forests. While some water temperature information was available in the PISCO dataset used in this analysis, MHW categories of before, during, and after were determined and used instead to avoid incorporating seasonal water temperature changes into the model’s predictions.</p>
+<p>Here, a model will be designed to answer the following question: Did kelp forests in Southern California marine protected areas (MPAs) have better resilience to the 2014-2016 marine heatwave (MHW) than unprotected Southern California Kelp Forests? In this analysis, resilience is defined as less change in the observed statistic (species richness) from before (2011-2013) to during (2014-2016) and before to after (2017-2019).</p>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
 <div>
@@ -180,19 +181,24 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<p><strong>Figure 1:</strong> DAG displaying the relationships between variables, including MPA status and water temperature, related to species richness in kelp forests.</p>
+<p><strong>Figure 2:</strong> DAG displaying the relationships between variables, including MPA status and water temperature, related to species richness in kelp forests.</p>
 <section id="statistical-analysis" class="level2">
 <h2 class="anchored" data-anchor-id="statistical-analysis">Statistical Analysis</h2>
+<section id="data-loading-processing" class="level3">
+<h3 class="anchored" data-anchor-id="data-loading-processing">Data Loading &amp; Processing</h3>
 <div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load packages</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(here)</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggpubr)</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(MASS)</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">222</span>)</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">set_theme</span>(<span class="fu">theme_bw</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">222</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">set_theme</span>(<span class="fu">theme_bw</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
+<p>For the analysis, data from the Partnership for Interdisciplinary Studies of Coastal Oceans (PISCO) was downloaded from their data catalog (see Data section at the end of this post). This dataset contains kelp forest survey records from September 1999 to December 2024 for reference and MPA sites in California and Oregon. To start, we’ll load the three relevant files for this analysis - the fish transect-level survey data, the site table to connect site abbreviations in the fish data with their protection status, and the taxa table to connect taxa classcodes with actual species names.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load data</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Fish transect-level survey</span></span>
@@ -202,129 +208,124 @@ window.Quarto = {
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Taxa table (Classcode definition)</span></span>
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>taxa_df <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="fu">here</span>(<span class="st">'data'</span>,<span class="st">'PISCO_kelpforest_taxon_table.1.11.csv'</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<p>The taxa table file was used as a reference when exploring the PISCO datasets in order to understand which species were included in this PISCO survey. For the other two data files, four processing steps are needed to organize and format this information for modeling our question.</p>
+<p>First, both the site and fish datasets need to be filtered to our time, region and statuses of interest: 2011-2019 Southern California reference or MPA sites. Secondly, the site table - containing the information for whether each observation site was a reference or MPA site - needs to be merged with the main fish survey data. Thirdly, a MHW category column needs to be created to classify each transect-level observation as “Before”, “During”, or “After” the 2014-2016 MHW, based on survey year. This will serve as a proxy variable for water temperature, for reasons noted earlier in this post. Finally, the data will be grouped to calculate species richness per site-month, along with the number of transects per site-month which will be used to account for sampling effort. Two other variables that may be used in future analyses were also calculated, but will not be discussed further here - total biomass (g) and mean water temperature (deg C).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Find columns to merge on btwn fish and site dfs</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>shared_cols_fish <span class="ot">&lt;-</span> <span class="fu">intersect</span>(<span class="fu">colnames</span>(fish_df), <span class="fu">colnames</span>(site_df))</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co"># print(shared_cols_fish)</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Filter sites df before join</span></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>site_filt_df <span class="ot">&lt;-</span> site_df <span class="sc">|&gt;</span> </span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>                <span class="co"># Keep Southern CA sites and remove any site_status "N/A"s</span></span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>                <span class="fu">filter</span>((campus <span class="sc">==</span> <span class="st">"UCSB"</span>) <span class="sc">&amp;</span> (site_status <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"mpa"</span>,<span class="st">"reference"</span>))) <span class="sc">|&gt;</span> </span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>                <span class="co"># Group by site (site name), site_status (site type - mpa or reference)</span></span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>                <span class="fu">group_by</span>(site, site_status) <span class="sc">|&gt;</span>  </span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>                <span class="co"># Remove duplicate rows - only need one row per site, site_status</span></span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>                <span class="fu">slice</span>(<span class="dv">1</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>                <span class="fu">ungroup</span>() <span class="sc">|&gt;</span> </span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>                <span class="co"># Keep relevant columns in site df for mpa/ref status labeling of fish_df</span></span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>                dplyr<span class="sc">::</span><span class="fu">select</span>(site, MPA_Name, mpa_type, site_status)</span>
-<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Merge mpa status to fish df</span></span>
-<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>fish_mpa_df <span class="ot">&lt;-</span> fish_df <span class="sc">|&gt;</span> </span>
-<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>                <span class="co"># Filter to relevant years, Southern CA</span></span>
-<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>                <span class="fu">filter</span>((survey_year <span class="sc">&gt;=</span> <span class="dv">2011</span>) <span class="sc">&amp;</span> (survey_year <span class="sc">&lt;=</span> <span class="dv">2019</span>) <span class="sc">&amp;</span> (campus <span class="sc">==</span> <span class="st">"UCSB"</span>)) <span class="sc">|&gt;</span> </span>
-<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>                <span class="co"># Remove unecessary and duplicate columns</span></span>
-<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>                dplyr<span class="sc">::</span><span class="fu">select</span>(<span class="sc">-</span>campus,<span class="sc">-</span>year,<span class="sc">-</span>method) <span class="sc">|&gt;</span> </span>
-<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>                <span class="co"># Join to site_filt_df to label mpa/ref sites</span></span>
-<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>                <span class="fu">inner_join</span>(site_filt_df,</span>
-<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>                           <span class="at">by =</span> <span class="fu">join_by</span>(site)</span>
-<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>                           ) <span class="sc">|&gt;</span> </span>
-<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>                <span class="co"># Remove MPAs without a type (only SMR or SMCA), also keep references</span></span>
-<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>                <span class="fu">filter</span>((mpa_type <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"SMR"</span>, <span class="st">"SMCA"</span>)) <span class="sc">|</span> (site_status <span class="sc">==</span> <span class="st">"reference"</span>)) <span class="sc">|&gt;</span> </span>
-<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>                <span class="co"># Create MHW year categories</span></span>
-<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>                <span class="fu">mutate</span>(<span class="at">MHW_Category =</span> <span class="fu">ifelse</span>(</span>
-<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>                            (survey_year <span class="sc">&gt;=</span> <span class="dv">2014</span> <span class="sc">&amp;</span> survey_year <span class="sc">&lt;=</span> <span class="dv">2016</span>),</span>
-<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>                            <span class="st">"During"</span>,</span>
-<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>                            <span class="fu">ifelse</span>(</span>
-<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>                                (survey_year <span class="sc">&gt;=</span> <span class="dv">2017</span>),</span>
-<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>                                <span class="st">"After"</span>,</span>
-<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>                                <span class="st">"Before"</span></span>
-<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>                            )</span>
-<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>                )) <span class="sc">|&gt;</span> </span>
-<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>                <span class="fu">mutate</span>(<span class="at">MHW_Category =</span> <span class="fu">factor</span>(MHW_Category, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Before"</span>, <span class="st">"During"</span>, <span class="st">"After"</span>)),</span>
-<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>                        <span class="at">site_status =</span> <span class="fu">factor</span>(site_status, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"reference"</span>, <span class="st">"mpa"</span>))) <span class="sc">|&gt;</span> </span>
-<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>                <span class="co"># Calculate species richness (row count) and total biomass_g (sum row_weight_g) per site, site_status, year, month combo</span></span>
-<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>                <span class="fu">summarise</span>(<span class="at">species_richness =</span> <span class="fu">n_distinct</span>(classcode),</span>
-<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>                          <span class="at">total_biomass_g =</span> <span class="fu">sum</span>(row_weight_g, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>                          <span class="at">mean_temp_C =</span> <span class="fu">mean</span>(temp, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>                          <span class="at">n_transects =</span> <span class="fu">n_distinct</span>(<span class="fu">paste</span>(day, zone, level, transect)),</span>
-<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>                          <span class="at">.by =</span> <span class="fu">c</span>(survey_year, month, MPA_Name, mpa_type, site, site_status, MHW_Category))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Filter sites df before join</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>site_filt_df <span class="ot">&lt;-</span> site_df <span class="sc">|&gt;</span> </span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>                <span class="co"># Keep Southern CA sites and remove any site_status "N/A"s</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>                <span class="fu">filter</span>((campus <span class="sc">==</span> <span class="st">"UCSB"</span>) <span class="sc">&amp;</span> (site_status <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"mpa"</span>,<span class="st">"reference"</span>))) <span class="sc">|&gt;</span> </span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>                <span class="co"># Group by site (site name), site_status (site type - mpa or reference)</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>                <span class="fu">group_by</span>(site, site_status) <span class="sc">|&gt;</span>  </span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>                <span class="co"># Remove duplicate rows - only need one row per site, site_status</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>                <span class="fu">slice</span>(<span class="dv">1</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>                <span class="fu">ungroup</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>                <span class="co"># Keep relevant columns in site df for mpa/ref status labeling of fish_df</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>                dplyr<span class="sc">::</span><span class="fu">select</span>(site, MPA_Name, mpa_type, site_status)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Merge mpa status to fish df</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>fish_mpa_df <span class="ot">&lt;-</span> fish_df <span class="sc">|&gt;</span> </span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>                <span class="co"># Filter to relevant years, Southern CA</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>                <span class="fu">filter</span>((survey_year <span class="sc">&gt;=</span> <span class="dv">2011</span>) <span class="sc">&amp;</span> (survey_year <span class="sc">&lt;=</span> <span class="dv">2019</span>) <span class="sc">&amp;</span> (campus <span class="sc">==</span> <span class="st">"UCSB"</span>)) <span class="sc">|&gt;</span> </span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>                <span class="co"># Remove unecessary and duplicate columns</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>                dplyr<span class="sc">::</span><span class="fu">select</span>(<span class="sc">-</span>campus,<span class="sc">-</span>year,<span class="sc">-</span>method) <span class="sc">|&gt;</span> </span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>                <span class="co"># Join to site_filt_df to label mpa/ref sites</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>                <span class="fu">inner_join</span>(site_filt_df,</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>                           <span class="at">by =</span> <span class="fu">join_by</span>(site)</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>                           ) <span class="sc">|&gt;</span> </span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>                <span class="co"># Remove MPAs without a type (only SMR or SMCA), also keep references</span></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>                <span class="fu">filter</span>((mpa_type <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"SMR"</span>, <span class="st">"SMCA"</span>)) <span class="sc">|</span> (site_status <span class="sc">==</span> <span class="st">"reference"</span>)) <span class="sc">|&gt;</span> </span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>                <span class="co"># Create MHW year categories</span></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>                <span class="fu">mutate</span>(<span class="at">MHW_Category =</span> <span class="fu">ifelse</span>(</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>                            (survey_year <span class="sc">&gt;=</span> <span class="dv">2014</span> <span class="sc">&amp;</span> survey_year <span class="sc">&lt;=</span> <span class="dv">2016</span>),</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>                            <span class="st">"During"</span>,</span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>                            <span class="fu">ifelse</span>(</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>                                (survey_year <span class="sc">&gt;=</span> <span class="dv">2017</span>),</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>                                <span class="st">"After"</span>,</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>                                <span class="st">"Before"</span></span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>                            )</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>                )) <span class="sc">|&gt;</span> </span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>                <span class="fu">mutate</span>(<span class="at">MHW_Category =</span> <span class="fu">factor</span>(MHW_Category, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Before"</span>, <span class="st">"During"</span>, <span class="st">"After"</span>)),</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>                        <span class="at">site_status =</span> <span class="fu">factor</span>(site_status, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"reference"</span>, <span class="st">"mpa"</span>))) <span class="sc">|&gt;</span> </span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>                <span class="co"># Calculate species richness (distinct classcode count) and total biomass_g (sum row_weight_g) per site, site_status, year, month combo</span></span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>                <span class="fu">summarise</span>(<span class="at">species_richness =</span> <span class="fu">n_distinct</span>(classcode),</span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>                          <span class="at">total_biomass_g =</span> <span class="fu">sum</span>(row_weight_g, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>                          <span class="at">mean_temp_C =</span> <span class="fu">mean</span>(temp, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>                          <span class="at">n_transects =</span> <span class="fu">n_distinct</span>(<span class="fu">paste</span>(day, zone, level, transect)),</span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>                          <span class="at">.by =</span> <span class="fu">c</span>(survey_year, month, MPA_Name, mpa_type, site, site_status, MHW_Category))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<section id="negative-binomial---species-richness" class="level3">
-<h3 class="anchored" data-anchor-id="negative-binomial---species-richness">Negative Binomial - Species Richness</h3>
-<p>Scientific Hypothesis: MPA-designated Kelp forests in Southern California had better resilience to the 2014-2016 MHW event than unprotected Southern California kelp forests.</p>
-<p>Statistical H_null: Southern California MPA and reference kelp forests experienced the same change in species richness before, during, and after the 2014-2016 MHW in Southern California.</p>
-<p>Statistical H_alt: Southern California MPA kelp forests had less change in species richness before, during, and after the 2014-2016 MHW compared to reference Southern California kelp forests.</p>
-<section id="visualize-the-data" class="level4">
-<h4 class="anchored" data-anchor-id="visualize-the-data">Visualize the data</h4>
-<p>Each row is contains measurements at a single site in a single month. <code>species_richness</code> is the number of species recorded in the month at that site. <code>mean_temp_C</code> is the mean water temperature in degrees C for that month at that site.</p>
+</section>
+<section id="modeling-kelp-forest-species-richness" class="level3">
+<h3 class="anchored" data-anchor-id="modeling-kelp-forest-species-richness">Modeling Kelp Forest Species Richness</h3>
+<p>Now that our predictor variables - site status (reference or MPA) and MHW Category (“Before”, “During”, “After”) - are organized and our response variable - species richness (the number of taxa per site-month) - is calculated, we can move on to our model design. As stated above, our goal is to test the scientific hypothesis that MPA-designated kelp forests in Southern California had better resilience to the 2014-2016 MHW event than unprotected Southern California kelp forests. As such, our two hypotheses are as follows:</p>
+<p>Statistical H<sub>0</sub>: Southern California MPA and reference kelp forests experienced the same change in species richness before, during, and after the 2014-2016 MHW in Southern California.</p>
+<p>Statistical H<sub>A</sub>: Southern California MPA kelp forests had less change in species richness before, during, and after the 2014-2016 MHW compared to reference Southern California kelp forests.</p>
+<section id="pisco-data-visualization" class="level4">
+<h4 class="anchored" data-anchor-id="pisco-data-visualization">PISCO Data Visualization</h4>
+<p>As an initial step, we can visualize our processed dataset:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot bar plot for "Before" MHW</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>plt1 <span class="ot">&lt;-</span> fish_mpa_df <span class="sc">|&gt;</span> </span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="st">`</span><span class="at">MPA Status</span><span class="st">`</span> <span class="ot">=</span> site_status) <span class="sc">|&gt;</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(MHW_Category <span class="sc">==</span> <span class="st">"Before"</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> survey_year,</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>                <span class="at">y =</span> species_richness,</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>                <span class="at">fill =</span> <span class="st">`</span><span class="at">MPA Status</span><span class="st">`</span>)) <span class="sc">+</span></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_bar</span>(<span class="at">stat =</span> <span class="st">"identity"</span>, <span class="at">position =</span> <span class="st">"dodge"</span>) <span class="sc">+</span></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Before MHW (2011-2013)"</span>,</span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>         <span class="at">x =</span> <span class="st">"Survey Year"</span>,</span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>         <span class="at">y =</span> <span class="st">"Species Richness (Taxa Count)"</span>)</span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot bar plot for "During" MHW</span></span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>plt2 <span class="ot">&lt;-</span> fish_mpa_df <span class="sc">|&gt;</span> </span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="st">`</span><span class="at">MPA Status</span><span class="st">`</span> <span class="ot">=</span> site_status) <span class="sc">|&gt;</span></span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(MHW_Category <span class="sc">==</span> <span class="st">"During"</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> survey_year,</span>
-<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>                <span class="at">y =</span> species_richness,</span>
-<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>                <span class="at">fill =</span> <span class="st">`</span><span class="at">MPA Status</span><span class="st">`</span>)) <span class="sc">+</span></span>
-<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_bar</span>(<span class="at">stat =</span> <span class="st">"identity"</span>, <span class="at">position =</span> <span class="st">"dodge"</span>) <span class="sc">+</span></span>
-<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"During MHW (2014-2016)"</span>,</span>
-<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>         <span class="at">x =</span> <span class="st">"Survey Year"</span>,</span>
-<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>         <span class="at">y =</span> <span class="st">"Species Richness (Taxa Count)"</span>)</span>
-<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot bar plot for "After" MHW</span></span>
-<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>plt3 <span class="ot">&lt;-</span> fish_mpa_df <span class="sc">|&gt;</span> </span>
-<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="st">`</span><span class="at">MPA Status</span><span class="st">`</span> <span class="ot">=</span> site_status) <span class="sc">|&gt;</span></span>
-<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(MHW_Category <span class="sc">==</span> <span class="st">"After"</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> survey_year,</span>
-<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>                <span class="at">y =</span> species_richness,</span>
-<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>                <span class="at">fill =</span> <span class="st">`</span><span class="at">MPA Status</span><span class="st">`</span>)) <span class="sc">+</span></span>
-<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_bar</span>(<span class="at">stat =</span> <span class="st">"identity"</span>, <span class="at">position =</span> <span class="st">"dodge"</span>) <span class="sc">+</span></span>
-<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"After MHW (2017-2019)"</span>,</span>
-<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>         <span class="at">x =</span> <span class="st">"Survey Year"</span>,</span>
-<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a>         <span class="at">y =</span> <span class="st">"Species Richness (Taxa Count)"</span>)</span>
-<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a><span class="co"># Arrange plts in one figure</span></span>
-<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a>figure <span class="ot">=</span> <span class="fu">ggarrange</span>(plt1,plt2,plt3, <span class="at">nrow =</span> <span class="dv">1</span>, <span class="at">ncol =</span> <span class="dv">3</span>, <span class="at">common.legend =</span> <span class="cn">TRUE</span>, <span class="at">legend =</span> <span class="st">"bottom"</span>)</span>
-<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a><span class="fu">annotate_figure</span>(figure, <span class="at">top =</span> <span class="st">"MPA Status and Taxa Species Richness"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create line plot of mean species richness per year and site type, showing SE across site-month measurements</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>fish_mpa_df <span class="sc">|&gt;</span> </span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">mean_species_richness_byyr =</span> <span class="fu">mean</span>(species_richness, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>            <span class="co"># Number of site-month counts per mean species richness calculated above</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>            <span class="at">sitemonth_count =</span> <span class="fu">n</span>(),</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>            <span class="co"># Calculate SE for plotting</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>            <span class="at">SE_species_richness =</span> <span class="fu">sd</span>(species_richness, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)<span class="sc">/</span><span class="fu">sqrt</span>(sitemonth_count),</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>            <span class="at">.by =</span> <span class="fu">c</span>(survey_year, site_status)) <span class="sc">|&gt;</span> </span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Format legend column name in new column</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="st">`</span><span class="at">Site Status</span><span class="st">`</span> <span class="ot">=</span> site_status) <span class="sc">|&gt;</span> </span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Plot yearly mean species richness, colored by site status</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> survey_year,</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>             <span class="at">y =</span> mean_species_richness_byyr,</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>             <span class="at">color =</span> <span class="st">`</span><span class="at">Site Status</span><span class="st">`</span>)) <span class="sc">+</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">2011</span>,<span class="dv">2019</span>,<span class="at">by =</span> <span class="dv">1</span>)) <span class="sc">+</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Add rectangle of MHW years</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">annotate</span>(<span class="st">"rect"</span>, <span class="at">xmin =</span> <span class="fl">2013.5</span>, <span class="at">xmax =</span> <span class="fl">2016.5</span>, <span class="at">ymin =</span> <span class="sc">-</span><span class="cn">Inf</span>, <span class="at">ymax =</span> <span class="cn">Inf</span>,</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>             <span class="at">fill =</span> <span class="st">"tomato3"</span>,</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>             <span class="at">alpha =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Add SE ribbons surrounding the site_status means</span></span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_ribbon</span>(<span class="fu">aes</span>(<span class="at">ymin =</span> mean_species_richness_byyr <span class="sc">-</span> SE_species_richness,</span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>                    <span class="at">ymax =</span> mean_species_richness_byyr <span class="sc">+</span> SE_species_richness,</span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>                    <span class="at">fill =</span> <span class="st">`</span><span class="at">Site Status</span><span class="st">`</span>),</span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>                <span class="co"># Make ribbons mostly transparent</span></span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>                <span class="at">alpha =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Add lines for means and increase line width</span></span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">1.2</span>) <span class="sc">+</span></span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Add points to clarify each yearly mean</span></span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Set plot labels</span></span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Species Richness per Year Across Sites"</span>,</span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>         <span class="at">x =</span> <span class="st">"Survey Year"</span>,</span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>         <span class="at">y =</span> <span class="st">"Mean Species Richness (per Year)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="blog-post_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="blog-post_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
-<p><strong>Figure 2:</strong> Bar plots showing fish taxa species richness (number of taxa per transect observation) in MPA and reference areas before, during, and after the 2014-2016 MHW.</p>
-<!-- **Figure X:** Bar plots showing the distribution of species richness counts across site observations in a month -->
+<p><strong>Figure 3:</strong> Plot showing mean species richness per year across reference and MPA sites. SE from the mean is shown by the ribbon area around each line. The 2014-2016 MHW is represented by the orange-red shaded area. The number of transects measured per year is not represented in this figure, but will be added as a covariate in the model.</p>
+<p>Figure 3 displays trends in species richness over survey years, without accounting for sampling effort (number of transects). The 2014-2016 MHW time period is depicted by the shaded orange-red area. From initial exploration of the data, we found that there are on average slightly fewer transects observed during and after the MHW compared to before (~20 transects vs.&nbsp;~24 transects). As this may contribute to the apparent decline in this figure, we will adjust for the number of transects observed in the model design below.</p>
+<p>We can also visually explore species richness per site status and MHW Category:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Scatter plot - mean_temp_C vs species richness</span></span>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Boxplot plot - MHW_Category vs species richness</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>fish_mpa_df <span class="sc">|&gt;</span> </span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="st">`</span><span class="at">Site Status</span><span class="st">`</span> <span class="ot">=</span> site_status) <span class="sc">|&gt;</span> </span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> mean_temp_C, <span class="at">y =</span> species_richness<span class="sc">/</span>n_transects, <span class="at">fill =</span> <span class="st">`</span><span class="at">Site Status</span><span class="st">`</span>)) <span class="sc">+</span></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>(</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>      <span class="at">position =</span> <span class="fu">position_jitter</span>(<span class="at">height =</span> <span class="fl">0.2</span>, <span class="at">width =</span> <span class="dv">0</span>),</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>      <span class="at">shape =</span> <span class="dv">21</span>,</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>      <span class="at">size =</span> <span class="dv">2</span>,</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>      <span class="at">alpha =</span> <span class="fl">0.7</span></span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">+</span></span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Mean Temp (degC)"</span>,</span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>         <span class="at">y =</span> <span class="st">"Species Richness / Number of Transects"</span>,</span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>         <span class="at">title =</span> <span class="st">"Effect of Temperature and MPA Status on Species Richness"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> MHW_Category, <span class="at">y =</span> species_richness, <span class="at">fill =</span> <span class="st">`</span><span class="at">Site Status</span><span class="st">`</span>)) <span class="sc">+</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"MHW Category"</span>,</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>         <span class="at">y =</span> <span class="st">"Species Richness"</span>,</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>         <span class="at">title =</span> <span class="st">"Effect of MHW and MPA Status on Species Richness"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -333,198 +334,81 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<p><strong>Figure 3:</strong> Scatter plot of (monthly) mean temperature (degC) and species richness (count per transect), colored by site status (MPA or reference).</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Boxplot plot - MHW_Category vs species richness</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>fish_mpa_df <span class="sc">|&gt;</span> </span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="st">`</span><span class="at">Site Status</span><span class="st">`</span> <span class="ot">=</span> site_status) <span class="sc">|&gt;</span> </span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> MHW_Category, <span class="at">y =</span> species_richness<span class="sc">/</span>n_transects, <span class="at">fill =</span> <span class="st">`</span><span class="at">Site Status</span><span class="st">`</span>)) <span class="sc">+</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"MHW Category"</span>,</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>         <span class="at">y =</span> <span class="st">"Species Richness / Number of Transects"</span>,</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>         <span class="at">title =</span> <span class="st">"Effect of MHW and MPA Status on Species Richness"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="blog-post_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-<p><strong>Figure 4:</strong> Boxplot of 2014-2016 marine heatwave (MHW) category (Before, During, After) and species richness (count per transect), colored by site status (MPA or reference).</p>
+<p><strong>Figure 4:</strong> Boxplot of 2014-2016 marine heatwave (MHW) category (Before, During, After) and species richness (count per site-month), colored by site status (MPA or reference). Number of transects is not accounted for in this figure.</p>
+<p>Looking at Figure 4, there does appear to be a slight decrease in species richness within each site type from “Before” to “During” the MHW and from “During” to “After” the MHW. To statistically assess the pattern, we will fit a generalized linear model (GLM) in the next section.</p>
 </section>
 <section id="fit-the-model" class="level4">
 <h4 class="anchored" data-anchor-id="fit-the-model">Fit the model</h4>
-<p>Since species richness is count data, a Poisson model was first used to model the effect of MPA status and MHW Category on species richness:</p>
+<p>Since species richness is count data, a Poisson model was used to model the effect of MPA status and MHW Category on species richness, while also accounting for number of transects per site-month. The statistical formula for this model is:</p>
 <p><span class="math display">\[
 \begin{aligned}
 \text{SpeciesRichness} &amp;\sim \text{Poisson}(\lambda) \\
-\log(\lambda) &amp;= \beta_0 + \beta_1 \text{(MHW = During)} + \beta_2 \text{(MHW = After)} + \beta_3 \text{(Status = MPA)} + \beta_4 (\text{(MHW = During)} * \text{(Status = MPA)} + \beta_5 \text{(MHW = After) * (Status = MPA)} + \text{log(n\_transects)})
+\log(\lambda) &amp;= \beta_0 + \beta_1 \text{(MHW = During)} + \beta_2 \text{(MHW = After)} + \beta_3 \text{(Status = MPA)} + \\
+&amp;\quad \beta_4 (\text{(MHW = During)} * \text{(Status = MPA)}) + \\
+&amp;\quad \beta_5 (\text{(MHW = After)} * \text{(Status = MPA)}) + \beta_6 \text{log(n\_transects)}
 \end{aligned}
 \]</span></p>
+<p>In this model, we have two categorical predictors - MHW Category with 3 levels, and Site Status with 2 levels - an interaction term accounting for the effect of each MHW level given site status, and a final covariate term to account for the number of transects per site-month. We can fit this model in R using glm():</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Fit Poisson model: species_richness ~ MHW_Category * site_status and offset (coef = 1) accounting for the number of transects per site measured</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>sr_p_mpa_glm <span class="ot">&lt;-</span> <span class="fu">glm</span>(species_richness <span class="sc">~</span> MHW_Category <span class="sc">*</span> site_status <span class="sc">+</span> <span class="fu">offset</span>(<span class="fu">log</span>(n_transects)), <span class="at">family =</span> <span class="fu">poisson</span>(<span class="at">link =</span> <span class="st">"log"</span>), <span class="at">data =</span> fish_mpa_df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Fit Poisson model: species_richness ~ MHW_Category * site_status + log(n_transects)</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>sr_p_mpa_glm <span class="ot">&lt;-</span> <span class="fu">glm</span>(species_richness <span class="sc">~</span> MHW_Category <span class="sc">*</span> site_status <span class="sc">+</span> <span class="fu">log</span>(n_transects),</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>                    <span class="at">family =</span> <span class="fu">poisson</span>(<span class="at">link =</span> <span class="st">"log"</span>), <span class="at">data =</span> fish_mpa_df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<p>Poisson models assume that the mean of the response variable - species richness - is equal to its variance. To confirm this assumption holds, we can calculate the dispersion statistic with sum(residuals^2) / (n - k):</p>
 <div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Check dispersion statistic - sum(residuals^2) / n - k</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>pois_disp_stat <span class="ot">=</span> <span class="fu">sum</span>(<span class="fu">residuals</span>(sr_p_mpa_glm, <span class="at">type =</span> <span class="st">"pearson"</span>)<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>                      <span class="fu">df.residual</span>(sr_p_mpa_glm)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The resulting dispersion statistic was 0.93. Since this value is not larger than 1, the data is not considered to be overdispersed, and the above Poisson distribution model is appropriate to model this relationship.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Interpret the coefficients
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Poisson model summary</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(sr_p_mpa_glm)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>
 Call:
 glm(formula = species_richness ~ MHW_Category * site_status + 
-    offset(log(n_transects)), family = poisson(link = "log"), 
-    data = fish_mpa_df)
+    log(n_transects), family = poisson(link = "log"), data = fish_mpa_df)
 
 Coefficients:
                                   Estimate Std. Error z value Pr(&gt;|z|)    
-(Intercept)                       -0.23087    0.02274 -10.151  &lt; 2e-16 ***
-MHW_CategoryDuring                 0.09902    0.03554   2.786  0.00533 ** 
-MHW_CategoryAfter                  0.06772    0.03617   1.872  0.06118 .  
-site_statusmpa                     0.07382    0.03244   2.276  0.02285 *  
-MHW_CategoryDuring:site_statusmpa -0.10390    0.04990  -2.082  0.03732 *  
-MHW_CategoryAfter:site_statusmpa  -0.21765    0.05064  -4.298 1.73e-05 ***
+(Intercept)                        1.91455    0.10005  19.136  &lt; 2e-16 ***
+MHW_CategoryDuring                -0.03900    0.03619  -1.078  0.28112    
+MHW_CategoryAfter                 -0.10138    0.03703  -2.738  0.00618 ** 
+site_statusmpa                     0.02322    0.03255   0.713  0.47561    
+log(n_transects)                   0.33914    0.03024  11.213  &lt; 2e-16 ***
+MHW_CategoryDuring:site_statusmpa -0.03179    0.05002  -0.636  0.52505    
+MHW_CategoryAfter:site_statusmpa  -0.07629    0.05110  -1.493  0.13547    
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
 (Dispersion parameter for poisson family taken to be 1)
 
-    Null deviance: 963.40  on 505  degrees of freedom
-Residual deviance: 932.11  on 500  degrees of freedom
-AIC: 3328.2
+    Null deviance: 675.57  on 505  degrees of freedom
+Residual deviance: 485.77  on 499  degrees of freedom
+AIC: 2883.9
 
 Number of Fisher Scoring iterations: 4</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Check dispersion statistic - sum(residuals^2) / n - k</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>pois_disp_stat <span class="ot">=</span> <span class="fu">sum</span>(<span class="fu">residuals</span>(sr_p_mpa_glm)<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> <span class="fu">df.residual</span>(sr_p_mpa_glm)</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="co"># pois_disp_stat = 4.42, much larger than 1 so data is overdispersed and NegBin will be used</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>However, the dispersion statistic - calculated with sum(residuals^2) / (n - k) - resulted in a value of 4.42. Since this value is much larger than 1, the data is overdispersed, and a Negative Binomial distribution model will be used instead:</p>
-<p><span class="math display">\[
-\begin{aligned}
-\text{SpeciesRichness} &amp;\sim \text{NegBin}(\lambda, \theta) \\
-\log(\lambda) &amp;= \beta_0 + \beta_1 \text{(MHW = During)} + \beta_2 \text{(MHW = After)} + \beta_3 \text{(Status = MPA)} + \beta_4 (\text{(MHW = During)} * \text{(Status = MPA)} + \beta_5 \text{(MHW = After) * (Status = MPA)} + \text{log(n\_transects)})
-\end{aligned}
-\]</span></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Fit NegBin model: species_richness ~ MHW_Category * site_status and offset (coef = 1) accounting for the number of transects per site measured</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>sr_nb_mpa_glm <span class="ot">&lt;-</span> <span class="fu">glm.nb</span>(species_richness <span class="sc">~</span> MHW_Category <span class="sc">*</span> site_status <span class="sc">+</span> <span class="fu">offset</span>(<span class="fu">log</span>(n_transects)), <span class="at">data =</span> fish_mpa_df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-</section>
-</section>
-<section id="interpret-the-coefficients" class="level2">
-<h2 class="anchored" data-anchor-id="interpret-the-coefficients">Interpret the coefficients</h2>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># NegBin model summary</span></span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(sr_nb_mpa_glm)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>
-Call:
-glm.nb(formula = species_richness ~ MHW_Category * site_status + 
-    offset(log(n_transects)), data = fish_mpa_df, init.theta = 22.43220183, 
-    link = log)
-
-Coefficients:
-                                  Estimate Std. Error z value Pr(&gt;|z|)    
-(Intercept)                       -0.20511    0.03142  -6.529 6.64e-11 ***
-MHW_CategoryDuring                 0.10394    0.04843   2.146  0.03186 *  
-MHW_CategoryAfter                  0.06180    0.04879   1.267  0.20526    
-site_statusmpa                     0.08570    0.04479   1.913  0.05571 .  
-MHW_CategoryDuring:site_statusmpa -0.10799    0.06802  -1.588  0.11238    
-MHW_CategoryAfter:site_statusmpa  -0.21228    0.06824  -3.111  0.00187 ** 
----
-Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
-
-(Dispersion parameter for Negative Binomial(22.4322) family taken to be 1)
-
-    Null deviance: 545.98  on 505  degrees of freedom
-Residual deviance: 529.21  on 500  degrees of freedom
-AIC: 3226.7
-
-Number of Fisher Scoring iterations: 1
-
-              Theta:  22.43 
-          Std. Err.:  3.17 
-
- 2 x log-likelihood:  -3212.682 </code></pre>
-</div>
-</div>
-<p>For reference (unprotected) sites before the 2014-2016 MHW, we expect a log species richness of -0.205. During the MHW, log species richness at reference sites increased by 0.104 (p-value = 0.032) compared to before the MHW. After the MHW, log species richness at reference sites increased by 0.062 (p-value = 0.205) compared to before the MHW.</p>
-<p>For MPA sites before the MHW, they had an expected log species richness 0.086 (p-value = 0.056) above reference sites. The two interaction terms define how MPA sites changed differently in log species richness from reference sites between MHW phases: -0.108 for the change from before to during the MHW (p-value = 0.112), and -0.212 for the change from before to after the MHW (p-value = 0.002).</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Exponentiate to transform back to count-scale</span></span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="fu">exp</span>(<span class="fu">coef</span>(sr_nb_mpa_glm))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>                      (Intercept)                MHW_CategoryDuring 
-                        0.8145572                         1.1095383 
-                MHW_CategoryAfter                    site_statusmpa 
-                        1.0637509                         1.0894835 
-MHW_CategoryDuring:site_statusmpa  MHW_CategoryAfter:site_statusmpa 
-                        0.8976390                         0.8087407 </code></pre>
-</div>
-</div>
-<p>Since these log values are difficult to interpret, we can exponentiate them to get back to count values (per transect). In reference sites before the 2014-2016 MHW, the expected species richness was 0.815 species per transect, and in MPA sites before the MHW, the expected species richness was 1.09 times that value (9% higher)(p-value = 0.056).</p>
-<p>During the MHW, the species richness of reference sites was multiplied by 1.11 (11% increase compared to before the MHW) (p-value = 0.032), and after the MHW, the species richness of reference sites was only multiplied by 1.06 (6% increase compared to before the MHW) (p-value = 0.205).</p>
-<p>Concerning interaction effects between MPA status and MHW phase, MPA and reference sites did not change in species richness significantly differently from before to during the MHW (0.898 times the reference before the MHW value, p-value = 0.112, 1.11 x 0.898 = 0.996 times the MPA before the MHW value). However, MPA and reference sites did change significantly differently in species richness from before to after the MHW - 0.809 times the reference change (p-value = 0.002), resulting in a ~14% decline (1.064 x 0.809 = 0.860) in MPA species richness from before to after the MHW.</p>
-<section id="convert-log-counts-to-counts" class="level4">
-<h4 class="anchored" data-anchor-id="convert-log-counts-to-counts">Convert log counts to counts</h4>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create prediction grid with all possible predictor combos, all to predict a species richness count in 1 transect</span></span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>sr_mpa_pred_grid <span class="ot">&lt;-</span> <span class="fu">expand_grid</span>(</span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">MHW_Category =</span> <span class="fu">factor</span>(<span class="fu">c</span>(<span class="st">"Before"</span>, <span class="st">"During"</span>, <span class="st">"After"</span>), <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Before"</span>, <span class="st">"During"</span>, <span class="st">"After"</span>)),</span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">site_status =</span> <span class="fu">factor</span>(<span class="fu">c</span>(<span class="st">"reference"</span>,<span class="st">"mpa"</span>), <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"reference"</span>,<span class="st">"mpa"</span>)),</span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">n_transects =</span> <span class="dv">1</span></span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Use predictor grid to generate species_richness predictions using NegBin model</span></span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>sr_mpa_pred_grid<span class="sc">$</span>lambda <span class="ot">&lt;-</span> <span class="fu">predict</span>(</span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  sr_nb_mpa_glm,</span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="st">'response'</span>,</span>
-<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">newdata =</span> sr_mpa_pred_grid</span>
-<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="visualize-the-predictions" class="level4">
-<h4 class="anchored" data-anchor-id="visualize-the-predictions">Visualize the predictions</h4>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Boxplot plot - MHW_Category vs species richness</span></span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>sr_mpa_pred_grid<span class="sc">$</span><span class="st">`</span><span class="at">Site Status</span><span class="st">`</span> <span class="ot">&lt;-</span> sr_mpa_pred_grid<span class="sc">$</span>site_status</span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>fish_mpa_df <span class="sc">|&gt;</span> </span>
-<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="st">`</span><span class="at">Site Status</span><span class="st">`</span> <span class="ot">=</span> site_status) <span class="sc">|&gt;</span> </span>
-<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> MHW_Category, <span class="at">y =</span> species_richness<span class="sc">/</span>n_transects, <span class="at">color =</span> <span class="st">`</span><span class="at">Site Status</span><span class="st">`</span>)) <span class="sc">+</span></span>
-<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Plot raw data as points</span></span>
-<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>(</span>
-<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>      <span class="at">position =</span> <span class="fu">position_jitterdodge</span>(<span class="at">jitter.width =</span> <span class="fl">0.15</span>, <span class="at">dodge.width =</span> <span class="fl">0.6</span>),</span>
-<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>      <span class="at">alpha =</span> <span class="fl">0.25</span>,</span>
-<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>      <span class="at">size =</span> <span class="fl">1.8</span></span>
-<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">+</span></span>
-<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Plot predictions as larger points</span></span>
-<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>(</span>
-<span id="cb18-16"><a href="#cb18-16" aria-hidden="true" tabindex="-1"></a>      <span class="at">data =</span> sr_mpa_pred_grid,</span>
-<span id="cb18-17"><a href="#cb18-17" aria-hidden="true" tabindex="-1"></a>      <span class="fu">aes</span>(<span class="at">y =</span> lambda, <span class="at">fill =</span> <span class="st">`</span><span class="at">Site Status</span><span class="st">`</span>),</span>
-<span id="cb18-18"><a href="#cb18-18" aria-hidden="true" tabindex="-1"></a>      <span class="at">position =</span> <span class="fu">position_dodge</span>(<span class="at">width =</span> <span class="fl">0.6</span>),</span>
-<span id="cb18-19"><a href="#cb18-19" aria-hidden="true" tabindex="-1"></a>      <span class="at">size =</span> <span class="fl">3.8</span>,</span>
-<span id="cb18-20"><a href="#cb18-20" aria-hidden="true" tabindex="-1"></a>      <span class="at">shape =</span> <span class="dv">21</span>,</span>
-<span id="cb18-21"><a href="#cb18-21" aria-hidden="true" tabindex="-1"></a>      <span class="at">color =</span> <span class="st">"black"</span></span>
-<span id="cb18-22"><a href="#cb18-22" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">+</span></span>
-<span id="cb18-23"><a href="#cb18-23" aria-hidden="true" tabindex="-1"></a>      <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"MHW Category"</span>,</span>
-<span id="cb18-24"><a href="#cb18-24" aria-hidden="true" tabindex="-1"></a>          <span class="at">y =</span> <span class="st">"Species Richness / Number of Transects"</span>,</span>
-<span id="cb18-25"><a href="#cb18-25" aria-hidden="true" tabindex="-1"></a>          <span class="at">title =</span> <span class="st">"Effect of MHW and MPA Status on Species Richness"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="blog-post_files/figure-html/unnamed-chunk-16-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-<p><strong>Figure 5:</strong> Expected model predictions of species richness (per transect) for MPA and reference kelp forests before, during, and after the 2014-2016 MHW presented as larger, outlined points over the raw data for each predictor category.</p>
-<p><strong>Table 1:</strong> Log-Scale coefficients and count-scale values from the model.</p>
+<p>For reference (unprotected) sites before the 2014-2016 MHW, we expect a log species richness of 1.92 for a site-month with a single transect. During the MHW, log species richness at reference sites decreased by 0.039 (p-value = 0.281) compared to before the MHW. After the MHW, log species richness at reference sites significantly decreased by 0.101 (p-value = 0.006) compared to before the MHW.</p>
+<p>For MPA sites before the MHW, they had an expected log species richness 0.023 (p-value = 0.476) above reference sites. The two interaction terms define how MPA sites changed differently in log species richness from reference sites between MHW phases: -0.0318 for the change from before to during the MHW (p-value = 0.525), and -0.076 for the change from before to after the MHW (p-value = 0.136). The number of transects measured in each site and MHW category did have a significant effect on model results, with a log change of 0.339 (p-value &lt; 2e-16). This effort coefficient means that doubling the number of transects in a site-month leads to a ~27% increase in species richness (2^0.339 = 1.27). This confirms a likely pattern in transect studies where the number of new species recorded decreases with each additional transect.</p>
+<p><strong>Table 1:</strong> Log-scale coefficients and count-scale values from the model.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 20%">
@@ -545,51 +429,186 @@ MHW_CategoryDuring:site_statusmpa  MHW_CategoryAfter:site_statusmpa
 <tbody>
 <tr class="odd">
 <td>(Intercept) (beta_0)</td>
-<td>-0.20511</td>
-<td>0.03142</td>
-<td>0.8145572</td>
-<td>6.64e-11</td>
+<td>1.91455</td>
+<td>0.10005</td>
+<td>6.7839142</td>
+<td>&lt; 2e-16</td>
 </tr>
 <tr class="even">
 <td>MHW_CategoryDuring (beta_1)</td>
-<td>0.10394</td>
-<td>0.04843</td>
-<td>1.1095383</td>
-<td>0.03186</td>
+<td>-0.03900</td>
+<td>0.03619</td>
+<td>0.9617485</td>
+<td>0.28112</td>
 </tr>
 <tr class="odd">
 <td>MHW_CategoryAfter (beta_2)</td>
-<td>0.06180</td>
-<td>0.04879</td>
-<td>1.0637509</td>
-<td>0.20526</td>
+<td>-0.10138</td>
+<td>0.03703</td>
+<td>0.9035868</td>
+<td>0.00618</td>
 </tr>
 <tr class="even">
 <td>site_statusmpa (beta_3)</td>
-<td>0.08570</td>
-<td>0.04479</td>
-<td>1.0894835</td>
-<td>0.05571</td>
+<td>0.02322</td>
+<td>0.03255</td>
+<td>1.0234959</td>
+<td>0.47561</td>
 </tr>
 <tr class="odd">
 <td>MHW_CategoryDuring:site_statusmpa (beta_4)</td>
-<td>-0.10799</td>
-<td>0.06802</td>
-<td>0.8976390</td>
-<td>0.11238</td>
+<td>-0.03179</td>
+<td>0.05002</td>
+<td>0.9687071</td>
+<td>0.52505</td>
 </tr>
 <tr class="even">
 <td>MHW_CategoryAfter:site_statusmpa (beta_5)</td>
-<td>-0.21228</td>
-<td>0.06824</td>
-<td>0.8087407</td>
-<td>0.00187</td>
+<td>-0.07629</td>
+<td>0.05110</td>
+<td>0.9265449</td>
+<td>0.13547</td>
+</tr>
+<tr class="odd">
+<td>log(n_transects) (beta_6)</td>
+<td>0.33914</td>
+<td>0.03024</td>
+<td>1.4037428</td>
+<td>&lt; 2e-16</td>
 </tr>
 </tbody>
 </table>
-<p>Given these results, two statistical conclusions can be made. First, we cannot reject the null hypothesis for resistance to the 2014-2016 MHW for MPA and reference Southern California kelp forests (comparing before to during the MHW, p-value = 0.112). While reference kelp forests did experience a slight 11% increase in species richness and MPA kelp forests largely remained at ~0.89 (0.815 x 1.09) species per transect before and during the MHW, this difference was not statistically significant at an alpha threshold of 0.05.</p>
-<p>The second conclusion is that we can statistically reject the null hypothesis that there is no difference between the change in species richness before and after the 2014-2016 MHW, but in the opposite direction from what was anticipated. While the initial hypothesis proposed that MPA kelp forests should have less change in species richness than reference kelp forests when comparing before to after the MHW, the opposite was found to be true - there was a significant ~14% decline in species richness in MPA kelp forests from before to after the MHW that was not observed in the reference kelp forests.</p>
+</div>
+</div>
+</div>
 </section>
+<section id="convert-log-counts-to-counts" class="level4">
+<h4 class="anchored" data-anchor-id="convert-log-counts-to-counts">Convert log counts to counts</h4>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Exponentiate to transform back to count-scale</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">exp</span>(<span class="fu">coef</span>(sr_p_mpa_glm))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>Log values can be difficult to interpret, so we can exponentiate them to get back to counts. A reference site “Before” the 2014-2016 MHW with one transect has an expected species richness of 6.78 species. Since the site-month measurements calculated from this PISCO dataset typically use more than one transect, we can visualize a more accurate “baseline” using the median number of transects in the model predictions later on (Figure 5, Table 2). Before the MHW, MPA sites had an expected species richness 1.02 times that of reference sites, ~2% higher (p-value = 0.476).</p>
+<p>During the MHW, the species richness of reference sites was multiplied by 0.96 - a 4% decrease compared to before the MHW (p-value = 0.281) - and after the MHW, the species richness of reference sites was multiplied by 0.90 - a significant 10% decrease compared to before the MHW (p-value = 0.006).</p>
+<p>The interaction terms in this model describe whether MPA sites changed differently compared to reference sites between MHW phases. From “Before” to “During” the MHW, the change at MPA sites was 0.97 times the change at reference sites (p-value = 0.525). From “Before” to “After” the MHW, the change at MPA sites was 0.93 times the change at reference sites (p-value = 0.136). Neither of these differences was statistically significant. Combining the main effects with the interaction effects, MPA species richness decreased ~7% from “Before” to “During” the MHW (exp(beta_1+beta_4) = 0.93), and decreased ~16% from “Before” to “After” the MHW (exp(beta_2+beta_5) = 0.84).</p>
+</section>
+<section id="visualize-model-predictions" class="level4">
+<h4 class="anchored" data-anchor-id="visualize-model-predictions">Visualize Model Predictions</h4>
+<p>In order to get a better picture of this model’s results, we can use it to predict species richness for each site status and MHW phase category, given a median sampling effort of 24 transects per site-month, and visualize these predictions over the raw data from earlier.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create prediction grid with all possible predictor combos</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="co"># to predict a species richness count for a median number of transects</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>sr_mpa_pred_grid <span class="ot">&lt;-</span> <span class="fu">expand_grid</span>(</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">MHW_Category =</span> <span class="fu">factor</span>(<span class="fu">c</span>(<span class="st">"Before"</span>, <span class="st">"During"</span>, <span class="st">"After"</span>),</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>                        <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Before"</span>, <span class="st">"During"</span>, <span class="st">"After"</span>)),</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">site_status =</span> <span class="fu">factor</span>(<span class="fu">c</span>(<span class="st">"reference"</span>,<span class="st">"mpa"</span>), <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"reference"</span>,<span class="st">"mpa"</span>)),</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">n_transects =</span> <span class="fu">median</span>(fish_mpa_df<span class="sc">$</span>n_transects)</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Use predictor grid to generate species_richness predictions using Poisson model</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>sr_mpa_pred_grid<span class="sc">$</span>lambda <span class="ot">&lt;-</span> <span class="fu">predict</span>(</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  sr_p_mpa_glm,</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="st">'response'</span>,</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">newdata =</span> sr_mpa_pred_grid</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Boxplot plot - MHW_Category vs species richness</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>sr_mpa_pred_grid<span class="sc">$</span><span class="st">`</span><span class="at">Site Status</span><span class="st">`</span> <span class="ot">&lt;-</span> sr_mpa_pred_grid<span class="sc">$</span>site_status</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>fish_mpa_df <span class="sc">|&gt;</span> </span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="st">`</span><span class="at">Site Status</span><span class="st">`</span> <span class="ot">=</span> site_status) <span class="sc">|&gt;</span> </span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> MHW_Category, <span class="at">y =</span> species_richness, <span class="at">color =</span> <span class="st">`</span><span class="at">Site Status</span><span class="st">`</span>)) <span class="sc">+</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Plot raw data as points</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>(</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>      <span class="at">position =</span> <span class="fu">position_jitterdodge</span>(<span class="at">jitter.width =</span> <span class="fl">0.15</span>, <span class="at">dodge.width =</span> <span class="fl">0.6</span>),</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>      <span class="at">alpha =</span> <span class="fl">0.25</span>,</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>      <span class="at">size =</span> <span class="fl">1.8</span></span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">+</span></span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Plot predictions as larger points</span></span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>(</span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>      <span class="at">data =</span> sr_mpa_pred_grid,</span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>      <span class="fu">aes</span>(<span class="at">y =</span> lambda, <span class="at">fill =</span> <span class="st">`</span><span class="at">Site Status</span><span class="st">`</span>),</span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>      <span class="at">position =</span> <span class="fu">position_dodge</span>(<span class="at">width =</span> <span class="fl">0.6</span>),</span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a>      <span class="at">size =</span> <span class="fl">3.8</span>,</span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a>      <span class="at">shape =</span> <span class="dv">21</span>,</span>
+<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a>      <span class="at">color =</span> <span class="st">"black"</span></span>
+<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">+</span></span>
+<span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a>      <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"MHW Category"</span>,</span>
+<span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a>          <span class="at">y =</span> <span class="st">"Species Richness"</span>,</span>
+<span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a>          <span class="at">title =</span> <span class="st">"Effect of MHW and MPA Status on Species Richness"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="blog-post_files/figure-html/unnamed-chunk-14-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Figure 5:</strong> Expected model predictions of species richness (per site-month, assuming a median sampling effort of 24 transects) for MPA and reference kelp forests before, during, and after the 2014-2016 MHW presented as larger, outlined points over the raw data for each predictor category.</p>
+<p><strong>Table 2:</strong> Poisson model prediction results (lambdas) for species richness in each MHW phase and site status category. Predictions assume the median sampling effort (number of transects) per site-month (24).</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>MHW Category</th>
+<th>Site Status</th>
+<th>Lambda (Predicted Species Richness)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Before</td>
+<td>reference</td>
+<td>19.93</td>
+</tr>
+<tr class="even">
+<td>Before</td>
+<td>mpa</td>
+<td>20.40</td>
+</tr>
+<tr class="odd">
+<td>During</td>
+<td>reference</td>
+<td>19.17</td>
+</tr>
+<tr class="even">
+<td>During</td>
+<td>mpa</td>
+<td>19.01</td>
+</tr>
+<tr class="odd">
+<td>After</td>
+<td>reference</td>
+<td>18.01</td>
+</tr>
+<tr class="even">
+<td>After</td>
+<td>mpa</td>
+<td>17.08</td>
+</tr>
+</tbody>
+</table>
+<p>With median sampling effort, this Poisson model predicts a species richness count around 20 for both reference and MPA sites “Before” the 2014-2016 MHW, with MPA starting slightly higher (19.93 and 20.40, respectively) (Table 2). For the “During” the MHW period, reference and MPA sites were predicted to each have a species richness close to 19 (19.17 and 19.01). For kelp forest sites “After” the MHW, reference sites were predicted to have a very slightly higher species richness count than MPA sites (18.01 and 17.08). While this pattern indicates a slight decrease in species richness over the MHW phases, especially for MPA sites, the difference between reference and MPA sites is small compared to the spread of the raw data in each site status/MHW phase category, as confirmed by the model results for the interaction terms (Figure 5).</p>
+</section>
+</section>
+</section>
+<section id="discussion" class="level2">
+<h2 class="anchored" data-anchor-id="discussion">Discussion</h2>
+<p>From this analysis, we cannot reject the null hypothesis that site status had no effect on Southern California kelp forest resilience to the 2014-2016 MHW, as measured by species richness per site-month. Notably, both estimated interaction effects are actually in the opposite direction from H<sub>A</sub>. MPA sites displayed slightly larger declines in species richness compared to reference sites, both “During” (7% vs 4%) and “After” (16% vs.&nbsp;10%) the MHW. While these results were not statistically significant, they do suggest an interesting trend potentially worthy of further exploration. In any case, the data used in this analysis provides no indication that MPA protection status preserved species richness during the MHW. One hypothesis for this result concerns the original policy design of MPAs. They were established to limit fishing pressure on these ecosystems - to preserve biomass and abundance metrics - not ensure high species diversity. Therefore, MPAs might not be the right protection plan to combat ocean warming events related to climate change, since those occur regardless of fishing habits.</p>
+<p>It is apparent in these results that both site types did decline in estimated species richness, while holding sampling effort (number of transects observed) constant. This effort itself has a strong, positive relationship with species richness (p-value &lt; 2e-16). Reference sites experienced a 4% drop in species richness from “Before” to “During” this MHW, and a significant 10% drop in species richness from “Before” to “After” this MHW (p-value = 0.006). MPA sites experienced an estimated 7% drop in species richness from “Before” to “During” this MHW, and an estimated 16% decrease in species richness from “Before” to “After” this MHW. This model’s interaction terms show they were not significantly different from reference site changes in species richness.</p>
+<p>The results found here support the findings of other recent publications investigating whether MPA status helps protect kelp forests from the negative effects of climate change. Smith et al.&nbsp;(2023), who also used species richness as a metric for monitoring MHW resilience, came to a similar conclusion that MPA protected status did not help encourage kelp forest fish, invertebrate, and algae community resilience or recovery to MHW. In fact, of the four community types monitored in that study, only one - rocky intertidal - showed that MPA status significantly helped species richness resilience. However, species richness is only one possible metric by which to assess the resilience or recovery of an ecosystem to an event like a MHW. Other groups have used kelp canopy cover measured by satellite to assess kelp forest health throughout potentially traumatic ecosystem events, and have found that MPAs do significantly improve kelp resilience and recovery to MHWs (Ober 2025; Ortiz-Villa, et al.&nbsp;2025). This suggests that the definitions of “resilience” and “recovery” may need to include multiple metrics, such as species richness and kelp canopy cover, in order to more fully depict the effect MPAs and MHWs have on kelp forest marine ecosystems.</p>
+<p>The analysis in this blog post is limited in scope to only model the effect of site status and MHW category on species richness, which is used as a surrogate variable for resilience. Ideally, more response variables would be incorporated into the resilience statistic, such as total biomass and kelp canopy cover. Additionally, this model treats each site-month as an independent data point, which is not the case in reality as each site is surveyed at least annually, and surveys are conducted within the same sites. Thus, there is likely some site-level dependence unaccounted for in this model, causing standard errors to be underestimated and p-values to be biased smaller. In the context of these results, this might lessen the significance of the species richness decline seen in reference sites in the “After” MHW Category. A possible fix to address this bias would be a mixed effects model with a site random effect, which can be trialed in future analyses. A final limitation is that this study was restricted to Southern California kelp forest areas. The MPA region likely does impact species richness and other variables informing kelp forest health, as some regions may have different amounts of urban and rural areas, which each come with specific pollution risks that impact marine ecosystem health.</p>
+<p>Going forward, future analyses should aim to model a broader definition of “resilience” and “recovery” defined by species richness alongside some of the other metrics listed above. Assessing data from other regions will be key as well - particularly in the large state of California, where state-level environmental policy decisions like MPAs may need to enact different responses to climate change in northern, central, and southern regions.</p>
+<p><img src="../images/kelp_seal.jpg" class="img-fluid" alt="Seal in Kelp Forest"> <strong>Figure 6:</strong> Photo of a harbor seal in a kelp forest. Photo taken by Cowdell (2021).</p>
+<p>MPAs were created to better control the California fishing industry’s effect on marine ecosystems, not to combat climate change (California Department of Fish and Wildlife, 2022). More research needs to address whether protection from overfishing alone is sufficient to allow kelp forests and other marine ecosystems to survive harsher climate conditions in a changing future. If additional remediation or protection policies are necessary, we need to define those steps as soon as possible in order to preserve these marine habitats of vital economic, biological, and cultural significance.</p>
 </section>
 <section id="data" class="level2">
 <h2 class="anchored" data-anchor-id="data">Data</h2>
@@ -599,17 +618,17 @@ MHW_CategoryDuring:site_statusmpa  MHW_CategoryAfter:site_statusmpa
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
 <p>California Department of Fish and Wildlife. (2022). California’s Marine Protected Area Network: Decadal management review [Report]. <a href="https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=209209&amp;&amp;inline">https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=209209&amp;&amp;inline</a></p>
-<p><a href="https://eds-222-stats-f26.github.io/">EDS222</a> - <a href="https://bren.ucsb.edu/masters-programs/master-environmental-data-science">UCSB MEDS 2027</a></p>
+<p>Cowdell, A. (2021, November 22). A curious harbor seal eyes the camera in a South Laguna giant kelp forest [Photograph]. Northcoast Environmental Center. <a href="https://www.yournec.org/community-coastal-column-the-state-of-kelp-forests-on-the-north-coast/">https://www.yournec.org/community-coastal-column-the-state-of-kelp-forests-on-the-north-coast/</a></p>
+<p>Gabara, S. (2023, December 1). Diver searching for invertebrates to measure as part of the kelp forest monitoring protocol [Photograph]. National Park Service. <a href="https://www.nps.gov/im/medn/kelp-forest-communities.htm">https://www.nps.gov/im/medn/kelp-forest-communities.htm</a></p>
 <p>Jansen, C. (2023, February 1). Utilising kelp forests for carbon sequestration. Earth.Org. <a href="https://earth.org/kelp-forests-carbon-sequestration/">https://earth.org/kelp-forests-carbon-sequestration/</a></p>
 <p>Kelp Forest Alliance. (2024). 2.0 Kelp ecosystem services. In State of the world’s kelp report. <a href="https://kelpforestalliance.com/state-of-the-worlds-kelp-report/2-0-kelp-ecosystem-services/">https://kelpforestalliance.com/state-of-the-worlds-kelp-report/2-0-kelp-ecosystem-services/</a></p>
 <p>Ober, H. (2025, August 26). Marine protected areas keep California’s kelp resilient against rising water temperatures, scientists find. UCLA Newsroom. <a href="https://newsroom.ucla.edu/releases/marine-protected-areas-protect-help-climate-change">https://newsroom.ucla.edu/releases/marine-protected-areas-protect-help-climate-change</a></p>
 <p>Ortiz-Villa, E. M., Rassweiler, A., Caselle, J. E., Cavanaugh, K. C., Arafeh-Dalmau, N., Bell, T. W., &amp; Cavanaugh, K. C. (2025). Marine protected areas enhance climate resilience to severe marine heatwaves for kelp forests. Journal of Applied Ecology, 62, 2439–2453. <a href="https://doi.org/10.1111/1365-2664.70112">https://doi.org/10.1111/1365-2664.70112</a></p>
 <p>Smith, J. G., et al.&nbsp;(2023). A marine protected area network does not confer community structure resilience to a marine heatwave across coastal ecosystems. Global Change Biology, 29, 5634–5651. <a href="https://doi.org/10.1111/gcb.16862">https://doi.org/10.1111/gcb.16862</a></p>
 </section>
-<section id="questions-for-feedback" class="level2">
-<h2 class="anchored" data-anchor-id="questions-for-feedback">Questions for Feedback</h2>
-<p>I’m generally uncertain as to how to turn this into a blog post - something that tells more of a story. It feels like the rubric leads this to be very number and p-value-heavy in order to meet requirements, especially with including the log-scale coefficients results. And since my initial hypothesis doesn’t really match what I found - a rejected null hypothesis and significant result, but in the opposite direction from what was expected - I don’t know how to write a conclusion that fits in with the “story.”</p>
-<p>Any feedback you have on the model execution code would be great too, since I haven’t had to implement a negative binomial model before. Also, I’m sure there’s some sort of temporal and/or spatial autocorrelation in this data after watching the videos for this week, but I have no idea how to add that in here…it just seems like more numbers to complicate the post if I account for those too?</p>
+<section id="acknowledgements" class="level2">
+<h2 class="anchored" data-anchor-id="acknowledgements">Acknowledgements</h2>
+<p><a href="https://eds-222-stats-f26.github.io/">EDS222</a> - <a href="https://bren.ucsb.edu/masters-programs/master-environmental-data-science">UCSB MEDS 2027</a></p>
 </section>
 
 </main>

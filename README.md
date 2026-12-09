@@ -13,6 +13,7 @@ The below directory tree maps out the layout of this repository:
 ├── .gitignore
 ├── data               # All data contained in .gitignore file
 ├── docs               # Contains rendered html and GitHub Pages files for blog post
+├── images             # Contains photos used in blog post
 ├── reports            # Contains blog post.qmd
 ├── scratch            # Scratch code
 ├── _quarto.yml        # YML file for quarto render format of blog post
